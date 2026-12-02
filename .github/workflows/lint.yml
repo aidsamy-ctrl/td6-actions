@@ -1,0 +1,26 @@
+name: Lint PHP (phpcs)
+
+on:
+  push:
+  pull_request:
+    branches:
+      - master
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout du code
+        uses: actions/checkout@v4
+
+      - name: Afficher les fichiers
+        run: ls -la
+
+      - name: Installer PHPCS
+        run: |
+          curl -OL https://squizlabs.github.io/PHP_CodeSniffer/phpcs.phar
+          chmod +x phpcs.phar
+
+      - name: Verifier le code avec phpcs
+        run: ./phpcs.phar src/ site/
